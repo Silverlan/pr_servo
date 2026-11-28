@@ -59,7 +59,10 @@ def main():
 		os.path.join(home, ".cargo", "bin")
 	])
 
-	mach = [sys.executable, "mach"] if platform == "win32" else ["./mach"]
+	if platform == "win32":
+		mach = [os.path.join(servo_root, "mach.bat")]
+	else:
+		mach = ["./mach"]
 
 	print_msg("Bootstrapping servo...")
 	run(mach +["bootstrap", "--skip-lints"], cwd=servo_root)
