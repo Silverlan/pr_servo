@@ -65,8 +65,12 @@ def main():
 		mach = ["./mach"]
 
 	print_msg("Bootstrapping servo...")
-	run(mach +["bootstrap", "--skip-lints"], cwd=servo_root)
-
+	bootstrap_args = ["bootstrap", "--skip-lints"]
+	if platform == "win32" and shutil.which("winget") is None:
+		print_msg("winget not found, skipping servo platform bootstrap")
+		bootstrap_args.append("--skip-platform")
+	run(mach +bootstrap_args, cwd=servo_root)
+ 
 	print_msg("Building servo-capi...")
 	run(["cargo", "build", "-p", "servo-capi", "--release", "--jobs", "2"], cwd=servo_root)
 
