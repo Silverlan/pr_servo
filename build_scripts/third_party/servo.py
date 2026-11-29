@@ -51,6 +51,14 @@ def main():
 			sys.exit(1)
 		run("curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y", shell=True)
 
+	if platform == "win32":
+		# Git for Windows ships a GNU "link.exe" in usr/bin that shadows MSVC's linker
+		git_usr_bin = os.path.normcase(os.path.join("git", "usr", "bin"))
+		os.environ["PATH"] = os.pathsep.join(
+			p for p in os.environ["PATH"].split(os.pathsep)
+			if not os.path.normcase(os.path.normpath(p)).endswith(git_usr_bin)
+		)
+
 	# Add new tools to PATH
 	home = str(Path.home())
 	os.environ["PATH"] = os.pathsep.join([
