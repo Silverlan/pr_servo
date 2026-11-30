@@ -5,7 +5,7 @@ if (${PCK}_FOUND)
 endif()
 
 find_library(${PCK}_RUNTIME
-  NAMES servo_capi
+  NAMES servo_capi servo_capi.dll
   HINTS ${PRAGMA_DEPS_DIR}/servo/lib
 )
 
